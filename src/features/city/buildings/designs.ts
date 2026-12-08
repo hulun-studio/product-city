@@ -211,7 +211,31 @@ function arrival(m: Model) {
   }
 }
 
+function memoryAtelier(m: Model) {
+  const disc=ellipse(4.05,3.04,-.45,.05,0,Math.PI*2,24)
+  const apertures=[[-1.65,-.67],[-1.65,.8],[.02,-.67],[.02,.8]]
+    .map(([x,z])=>ellipse(.39,.36,x,z,0,Math.PI*2,10))
+  m.slab('cream',ellipse(4.85,3.45,0,.08,0,Math.PI*2,24),.02,.24)
+  m.slab('wood',ellipse(3.32,2.59,-.55,.04,0,Math.PI*2,24),.26,2.76)
+  m.slab('wood',disc,3.04,.32,apertures)
+  m.slab('coral',disc,3.36,.48,apertures)
+  m.slab('cream',disc,3.84,.075,[ellipse(3.82,2.81,-.45,.05,0,Math.PI*2,24)])
+  m.slab('gold',ellipse(1.7,1.17,.62,2,0,Math.PI*2,16),.27,.17)
+  m.roundBox('cream',.62,.43,2.51,1.80,1.8,.58,.28)
+  m.roundBox('lagoon',.62,.58,2.82,1.25,1.34,.15,.19)
+  m.box('gold',.98,1.09,2.92,.12,.12,.11)
+  m.beam('gold',[-3.57,.29,1.74],[-.6,4.04,1.95],.56)
+  m.beam('gold',[-.58,4.01,1.95],[1.25,5.93,1.86],.48)
+  m.beam('cream',[1.20,5.91,1.86],[1.57,6.42,1.82],.32)
+  m.ellipsoid('wood',[1.58,6.43,1.82],[.12,.17,.1],0)
+  m.sculpt('lagoon',[[0,0],[.69,.08],[1,.65],[.91,1.47],[.54,2.36],[.24,3],[0,3.39]],[2.55,3.34,-.8],[1.62,1.29,1.21],undefined,14)
+  m.ellipsoid('cream',[2.64,4.67,.10],[.47,.67,.21],1,[.08,0,-.25])
+  m.ellipsoid('gold',[2.69,4.62,.26],[.27,.42,.14],0,[.08,0,-.25])
+  m.ellipsoid('cream',[2.83,5.61,-.47],[.13,.35,.11],0,[.13,0,-.26])
+  m.ellipsoid('gold',[3.24,.53,2.37],[.31,.29,.31],0)
+}
+
 export const buildingDesigns: Record<string, (model: Model) => void> = {
   carpet: mobility, renderpilot: studio, 'after-gallery': gallery, 'fabrication-lab': workshop,
-  architecture, media, about: arrival,
+  architecture, media, about: arrival, 'dustling-town': memoryAtelier,
 }

@@ -72,10 +72,10 @@ test('浮岛默认顺时针旋转，手势与项目暂停，空闲五秒后自�
   await expect.poll(yaw).toBeLessThan(afterWheel-.015)
 })
 
-test('七个园区入口通向对应摘要和页面，Esc 还原焦点', async ({page})=>{
+test('八个浮岛入口通向对应摘要和页面，Esc 还原焦点', async ({page})=>{
   await page.goto('./#/city')
   await expect(page.locator('.city-stage')).toHaveAttribute('data-ready','true')
-  for(const id of ['carpet','renderpilot','after-gallery','fabrication-lab','architecture','media','about']) {
+  for(const id of ['carpet','renderpilot','after-gallery','fabrication-lab','architecture','media','about','dustling-town']) {
     const entry=page.locator(`[data-project="${id}"]`)
     await entry.focus()
     await entry.press('Enter')

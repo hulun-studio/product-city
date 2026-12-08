@@ -1,9 +1,10 @@
-export type Figure = { path:string; title:string; alt:string; note:string }
+export type Figure = { path:string; preview?:string; title:string; alt:string; note:string }
 
 export const asset = (path:string) => `${import.meta.env.BASE_URL}${path}`
 
 const compactImages=new Set(['ull/exterior','ull/benchmark','ull/circulation','ull/decision-map','ull/interior','ull/operations','ull/plan','renderpilot/prompt'])
 export function figurePreview(figure:Figure) {
+  if(figure.preview) return asset(figure.preview)
   const name=figure.path.slice('images/'.length,-'.webp'.length)
   return asset(compactImages.has(name)?`images/${name}-preview.webp`:figure.path)
 }
@@ -31,6 +32,12 @@ export const figures = {
 } satisfies Record<string, Figure>
 
 export const projectCovers:Record<string,Figure|undefined>={architecture:figures.ull,renderpilot:figures.renderpilot,'after-gallery':figures.gallery,'fabrication-lab':figures.equipment,media:figures.noteThree}
+
+projectCovers['dustling-town'] = {
+  path:'images/dustling-town/harbor-cover.webp', title:'灰烬港口 · 概念静帧',
+  alt:'窗纱与月光之间，一艘微型帆船驶过纤维构成的灰烬港口。',
+  note:'来自浮尘小镇的场景设定。',
+}
 
 export const mediaMetrics = [
   {figure:figures.noteOne, likes:554, saves:415, comments:121},

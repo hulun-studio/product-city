@@ -9,9 +9,9 @@ const cases=[
   ['media','把 AI 出图变成可跟做的建筑教程','笔记与数据'],
 ] as const
 
-test('快速作品集按 CarPet、ULL、RenderPilot 排序，补充项目和实践独立分组',async ({page})=>{
+test('快速作品集保留旗舰三案，浮尘小镇排在第四，实践独立分组',async ({page})=>{
   await page.goto('./#/work')
-  await expect(page.locator('.work-grid h3')).toHaveText(['CarPet Agent','ULL','RenderPilot'])
+  await expect(page.locator('.work-grid h3')).toHaveText(['CarPet Agent','ULL','RenderPilot','浮尘小镇'])
   await expect(page.getByRole('link',{name:'下载简历'})).toHaveAttribute('download','胡伦-产品岗位简历.pdf')
   await expect(page.getByRole('link',{name:'邮件联系'})).toHaveAttribute('href',/^mailto:/)
   await expect(page.getByRole('region',{name:'补充产品项目'}).getByRole('link')).toContainText('After Gallery')

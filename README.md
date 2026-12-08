@@ -1,6 +1,6 @@
 # PRODUCT CITY
 
-胡伦的互联网产品作品集。本地预览包含产品浮岛、快速作品集、六个项目详情和关于我。
+胡伦的互联网产品作品集。本地预览包含产品浮岛、快速作品集、七个项目详情和关于我。
 
 版本变更见 [CHANGELOG.md](CHANGELOG.md)。发布入口、环境设置与公网验收见 [DEPLOYMENT.md](DEPLOYMENT.md)。
 
@@ -25,6 +25,7 @@ pnpm test
 ## 编辑内容和模型
 
 - `src/content/projects.ts` 管理两个模式共用的项目 ID、摘要、角色、状态和关键证据。快速作品集的推荐顺序在 `src/features/portfolio/Portfolio.tsx`。`src/content/carpet-case.ts` 管理 CarPet 的流程和验证指标。其他案例的图片来源与说明在 `src/content/case-materials.ts`，正文和构图在 `src/features/portfolio/ProjectStories.tsx`。
+- 浮尘小镇的独立案例路径为 `/work/dustling-town/`。角色、世界观、镜号及修订配对在 `src/content/dustling-town.ts`，页面构图在 `src/features/portfolio/DustlingTownStory.tsx`。本站图片采用 `public/images/dustling-town/` 下的 WebP 展示版、预览版和精选封面。增补静帧时核对镜号与修改前文件，更新相应图注和制作状态。
 - `src/features/city/layout.ts` 管理建筑原点、占地、标签锚点和相机取景。`buildings/designs.ts` 保存各建筑的原创程序化几何，`site/Terrain.tsx` 管理岩体、草地与固定景观。`site/paths.ts` 与 `site/Life.tsx` 分别管理步行曲线和实例化动态元素。
 - 需要替换建筑时，将已确认可展示的原创 GLB 放进 `public/models`，再为相应地块配置 `model: 'your-building.glb'`。一单位对应一米、Y 轴向上，模型原点对齐入口附近首层地坪。模型替换后可单独重调占地和镜头。首次装载及资源失败时使用原程序化建筑。若启用 Draco，请将匹配解码器放到 `public/models/draco`。
 - `public/images` 存放经过裁切和优化的展示图。换图时同步更新 `src/content/case-materials.ts` 中的来源说明、图注和替代文字。已采用轻量预览的图同时更新 `-preview.webp`，保留原尺寸图供放大。`public/images/share.jpg` 是 1200 × 630 的分享图。

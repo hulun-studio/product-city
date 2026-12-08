@@ -7,6 +7,7 @@ import { PortfolioFooter } from './Portfolio'
 
 const CarPet = lazy(() => import('./CarPetStory').then(module=>({default:module.CarPetStory})))
 const ProjectStory = lazy(() => import('./ProjectStories').then(module=>({default:module.ProjectStory})))
+const DustlingTown = lazy(() => import('./DustlingTownStory').then(module=>({default:module.DustlingTownStory})))
 
 export function CasePage() {
   const {id}=useParams()
@@ -36,7 +37,7 @@ function CaseContent({id}:{id:string}) {
     {copyStatus==='manual' && <label className="share-fallback">长按或选中复制链接<input value={url} readOnly autoFocus onFocus={event=>event.currentTarget.select()}/></label>}
     <span className="sr-only" role="status">{copyStatus==='copied'?'链接已复制':''}</span>
     <Suspense fallback={<h1 className="case-loading">{project.title}</h1>}>
-      {id==='carpet' ? <CarPet/> : <ProjectStory project={project}/>}
+      {id==='carpet' ? <CarPet/> : id==='dustling-town' ? <DustlingTown project={project}/> : <ProjectStory project={project}/>}
     </Suspense>
     <PortfolioFooter/>
   </main>

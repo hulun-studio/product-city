@@ -19,4 +19,5 @@ export const buildingSites: Record<string, BuildingSite> = {
   architecture: { position:[2,0,-40], footprint:[35,24], height:21, anchor:[2,23,-41], focus:[4,7,-40], width:84, rotation:.13 },
   media: { position:[-49,0,11], footprint:[32,26], height:23, anchor:[-49,25,10], focus:[-48,8,11], width:81, rotation:.26 },
   about: { position:[-2,0,0], footprint:[28,24], height:12, anchor:[-2,15,0], focus:[-2,4,0], width:73 },
+  'dustling-town': { position:[-30,0,34], footprint:[10,7], height:8, anchor:[-30,10,34], focus:[-30,3.5,34], width:58 },
 }

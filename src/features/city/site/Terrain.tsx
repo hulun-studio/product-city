@@ -1,5 +1,5 @@
 import { BuiltModel, ellipse, Model, type MaterialName, type PlanPoint } from '../geometry'
-import { approaches, edgeWalk, promenade, ribbon, type pathway } from './paths'
+import { approaches, edgeWalk, pathway, promenade, ribbon } from './paths'
 import { buildingSites, type Point } from '../layout'
 
 const angle = (i: number, count: number) => i*Math.PI*2/count
@@ -87,10 +87,11 @@ function ground(m:Model) {
   trail(m,promenade,4.27,true)
   for(const approach of approaches) trail(m,approach,2.65)
   trail(m,edgeWalk,2.45)
+  trail(m,pathway([[-36.5,28.1],[-35.8,29.5],[-34,32.2]]),1.25)
   for(const [x,z,a] of [[-55,28,.55],[-58,11,1.2],[-20,20,.17],[16,15,1.37],[26,-12,.76],[10,-19,.1],[59,10,1.33]]) bench(m,x,z,a)
   for(const [x,z] of [[-26,-17],[-9,-21],[14,-18],[26,-6],[29,6],[16,18],[-7,22],[-22,17],[-29,8],[-38,28],[-53,28],[56,34]]) lantern(m,x,z)
   for(const [x,z,s,c,k] of trees) tree(m,x,z,s,c,k)
-  for(const [x,z,turn] of [[-33,32,.3],[-48,38,-.35],[-65,17,.45],[30,33,.13],[57,32,-.44],[61,-11,.2],[-24,-40,-.6],[30,-31,.47]]) {
+  for(const [x,z,turn] of [[-39,33,.3],[-48,38,-.35],[-65,17,.45],[30,33,.13],[57,32,-.44],[61,-11,.2],[-24,-40,-.6],[30,-31,.47]]) {
     m.ellipsoid('leaf',[x,.46,z],[2.37,.67,1.21],1,[0,turn,0])
     m.ellipsoid('lime',[x+.81,.36,z+.85],[1.34,.49,.79],1,[0,turn+.2,0])
     for(let i=0;i<7;i++) {
@@ -98,7 +99,8 @@ function ground(m:Model) {
       m.ellipsoid(i%2?'pink':'yellow',[x+Math.cos(t)*(.84+i*.19),.38+(i%3)*.12,z+Math.sin(t)*(.83+i*.15)+1],[.26,.22,.24],0)
     }
   }
-  const plots=Object.values(buildingSites)
+  const { 'dustling-town': atelier, ...existingSites }=buildingSites
+  const plots=Object.values(existingSites)
   let seed=41
   const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
   for(let i=0;i<290;i++) {
@@ -107,6 +109,8 @@ function ground(m:Model) {
     if(promenade.getPoints(55).some(p=>Math.hypot(p.x-x,p.z-z)<3.1)) continue
     const c=(['cream','yellow','pink','ivory','coral'] as const)[i%5]
     const s=.21+random()*.27
+    // Exclude the new lot after sampling so the rest of the island keeps its planting.
+    if(Math.abs(atelier.position[0]-x)<5.7 && Math.abs(atelier.position[2]-z)<4.2) continue
     m.ellipsoid('deepGreen',[x,s*.46,z],[s*.45,s*.60,s*.45],0)
     m.ellipsoid(c,[x,s*1.35,z],[s*.72,s*.42,s*.68],0,[.36,.18,.25])
     if(i%7===0) m.ellipsoid('moss',[x+.8,.42,z-.27],[1.02,.49,.68],0)

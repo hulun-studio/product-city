@@ -12,6 +12,7 @@ export const colors = {
 }
 export type MaterialName = keyof typeof colors
 export const materials = Object.fromEntries(Object.entries(colors).map(([name, color]) => [name, new MeshStandardMaterial({ color, roughness: .91, side: DoubleSide })])) as Record<MaterialName, MeshStandardMaterial>
+const paintedMaterial = new MeshStandardMaterial({ vertexColors:true, roughness:.91, side:DoubleSide })
 export type PlanPoint = [number, number]
 type XYZ = [number, number, number]
 
@@ -99,10 +100,26 @@ export class Model {
   }
 }
 
-export function BuiltModel({ build, shadow = true }: { build: (model: Model) => void; shadow?: boolean }) {
-  const parts = useMemo(() => { const model = new Model(); build(model); return model.finish() }, [build])
+export function BuiltModel({ build, shadow = true, batchColors = false }: { build: (model: Model) => void; shadow?: boolean; batchColors?:boolean }) {
+  const parts = useMemo(() => {
+    const model = new Model()
+    build(model)
+    const parts=model.finish()
+    if(!batchColors) return parts.map(({name,geometry})=>({name,geometry,material:materials[name]}))
+    for(const {name,geometry} of parts) {
+      const color=materials[name].color
+      const values=new Float32Array(geometry.getAttribute('position').count*3)
+      for(let i=0;i<values.length;i+=3) {
+        values[i]=color.r; values[i+1]=color.g; values[i+2]=color.b
+      }
+      geometry.setAttribute('color',new Float32BufferAttribute(values,3))
+    }
+    const geometry=mergeGeometries(parts.map(part=>part.geometry))
+    for(const part of parts) part.geometry.dispose()
+    return [{name:'painted',geometry,material:paintedMaterial}]
+  }, [build,batchColors])
   useEffect(() => () => { for (const { geometry } of parts) geometry.dispose() }, [parts])
-  return <>{parts.map(({ name, geometry }) => <mesh key={name} geometry={geometry} material={materials[name]} castShadow={shadow} receiveShadow dispose={null} />)}</>
+  return <>{parts.map(({ name, geometry, material }) => <mesh key={name} geometry={geometry} material={material} castShadow={shadow} receiveShadow dispose={null} />)}</>
 }
 
 export function ellipse(rx: number, rz: number, cx = 0, cz = 0, from = 0, to = Math.PI * 2, steps = 40): PlanPoint[] {

@@ -86,13 +86,13 @@ function Building({ id, site, highlighted, onHover, onSelect }: {
   const proxyHeight=site.height
   const plan = useMemo(() => (model: Model) => model.slab('ivory',ellipse(width*.56,depth*.55),.075,.035,[ellipse(width*.545,depth*.526)]),[width,depth])
   const pick = (event: ThreeEvent<MouseEvent>) => { if(event.delta < 5) {event.stopPropagation(); onSelect(id)} }
-  const original = <BuiltModel build={buildingDesigns[id]} />
+  const original = <BuiltModel build={buildingDesigns[id]} batchColors={id==='dustling-town'} />
   return <>
     <group position={site.position} rotation-y={site.rotation ?? 0}>
       {site.model ? <RenderBoundary fallback={original}><Suspense fallback={original}><Glb file={site.model} /></Suspense></RenderBoundary> : original}
       {highlighted && <BuiltModel build={plan} shadow={false} />}
       <mesh position={[0,proxyHeight/2+.1,0]} onPointerOver={event=>{event.stopPropagation(); onHover(id)}} onPointerOut={()=>onHover(null)} onClick={pick}>
-        <boxGeometry args={[width,proxyHeight,depth]}/><meshBasicMaterial transparent opacity={0} depthWrite={false} colorWrite={false} />
+        <boxGeometry args={[width,proxyHeight,depth]}/><meshBasicMaterial visible={false} />
       </mesh>
     </group>
   </>

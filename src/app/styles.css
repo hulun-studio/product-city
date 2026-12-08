@@ -87,10 +87,10 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .directory-heading { padding-top: 9px; }
 .directory-heading h2 { margin: 0 0 5px; font-size: .99rem; font-weight: 750; }
 .directory-heading>span { font: .66rem var(--mono); color: var(--muted); letter-spacing: .08em; }
-.directory-items { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); }
+.directory-items { display: grid; grid-template-columns: repeat(8,minmax(0,1fr)); }
 .directory-items button { display: grid; grid-template-rows: auto auto auto; min-height: 77px; text-align: left; padding: 8px 11px; border-left: 1px solid var(--line); }
 .directory-items button:hover, .directory-items button[aria-pressed=true] { background: #e7e6da; color: var(--accent); }
-.directory-items strong { padding-top: 8px; font-size: clamp(.72rem,1vw,.94rem); font-weight: 700; white-space: nowrap; }
+.directory-items strong { padding-top: 8px; font-size: clamp(.72rem,1vw,.94rem); font-weight: 700; }
 
 .editorial { width: min(1280px,89%); margin-inline: auto; }
 .editorial-label { display: flex; gap: 11px; align-items: center; color: var(--accent); margin: 0; }

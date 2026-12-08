@@ -6,7 +6,7 @@ import { contactEmail, resumeFilename, resumePath } from '../../content/contact'
 import { asset, figurePreview, projectCovers } from '../../content/case-materials'
 import './portfolio.css'
 
-const featured=['carpet','architecture','renderpilot']
+const featured=['carpet','architecture','renderpilot','dustling-town']
 const practice=['fabrication-lab','media']
 
 export function QuickPage() {
@@ -36,9 +36,9 @@ function WorkCard({project,compact=false}:{project:Project;compact?:boolean}) {
   return <Link className={`work-entry work-entry--${project.id}${compact?' work-entry--compact':''}`} to={caseUrl(project.id)}>
     <figure className={`work-image work-image--${project.id}`}>{project.id==='carpet'
       ? <><img src={carpetAsset('judgment')} alt={carpetFigures[0].alt} width="716" height="748"/><img src={carpetAsset('evidence')} alt={carpetFigures[1].alt} width="716" height="616"/><figcaption>原始 Demo · 模拟场景</figcaption></>
-      : cover&&<><img src={figurePreview(cover)} alt={cover.alt} loading={compact?'lazy':'eager'}/><figcaption>{cover.title}</figcaption></>}
+      : cover&&<><img src={figurePreview(cover)} alt={cover.alt} loading={compact||project.id==='dustling-town'?'lazy':'eager'}/><figcaption>{cover.title}</figcaption></>}
     </figure>
-    <div className="work-main"><div className="work-meta"><span>{project.category} · {project.status}</span></div><h3>{project.title} <Icon name="diagonal" size={22}/></h3><p>{project.summary}</p><p className="work-role">{project.role}</p></div>
+    <div className="work-main"><div className="work-meta"><span>{project.tags ? project.status : `${project.category} · ${project.status}`}</span></div><h3>{project.title} <Icon name="diagonal" size={22}/></h3><p>{project.summary}</p>{project.tags&&<ul className="work-tags">{project.tags.map(tag=><li key={tag}>{tag}</li>)}</ul>}<p className="work-role">{project.role}</p></div>
   </Link>
 }
 
